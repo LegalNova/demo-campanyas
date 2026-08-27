@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XMAS Market 2026 · Panel de campaña</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700;8..60,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* extraídos de la plataforma */
+  --canvas:#F0ECE2;
+  --surface:#FFFFFF;
+  --surface-2:#FAFAF9;
+  --surface-3:#F5F5F4;
+  --bronze:#B89674;
+  --bronze-dk:#9C7B58;
+  --bronze-soft:#FAF7F3;
+  --ink:#1F2937;
+  --ink-dk:#111827;
+  --muted:#78716C;
+  --muted-lt:#A8A29E;
+  --line:#E7E5E4;
+  --line-dk:#D6D3D1;
+  --green:#10B981;
+  --green-dk:#065F46;
+  --green-bg:#ECFDF5;
+  --amber:#F59E0B;
+  --amber-dk:#92400E;
+  --amber-bg:#FFFBEB;
+  --red:#DC2626;
+  --red-bg:#FEF2F2;
+  --r:4px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--canvas);color:var(--ink);
+  font-family:'Inter',ui-sans-serif,system-ui,sans-serif;
+  font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.serif{font-family:'Source Serif 4',Georgia,serif;font-weight:800;letter-spacing:-.01em}
+
+/* ── barra de aplicación ── */
+.appbar{
+  background:#171717;color:#fff;padding:0 28px;height:58px;
+  display:flex;align-items:center;gap:26px;
+}
+.appbar .logo{font-family:'Source Serif 4',Georgia,serif;font-weight:700;font-size:19px;letter-spacing:-.01em}
+.appbar nav{margin-left:auto;display:flex;align-items:center;gap:24px;font-size:12px;letter-spacing:.09em;color:#D6D3D1}
+.appbar nav span{cursor:pointer}
+.appbar nav span:hover{color:#fff}
+.avatar{width:30px;height:30px;border-radius:var(--r);background:var(--bronze);display:grid;place-items:center;
+  font-size:11px;font-weight:600;color:#fff}
+
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px 120px}
+
+/* ── cabecera de campaña (sticky) ── */
+.camphead{
+  position:sticky;top:0;z-index:60;margin:0 -28px 22px;padding:16px 28px;
+  background:rgba(240,236,226,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line-dk);
+}
+.crumb{font-size:12px;color:var(--muted);margin-bottom:8px}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb a:hover{color:var(--ink);text-decoration:underline}
+.headrow{display:flex;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.headleft{flex:1;min-width:260px}
+h1{font-size:29px;line-height:1.1}
+.tags{display:flex;align-items:stretch;gap:8px;margin-top:10px;flex-wrap:wrap}
+
+/* etiquetas cuadradas */
+.tag{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:5px 11px;border-radius:var(--r);
+  font-size:12px;font-weight:600;border:1px solid;background:var(--surface);
+}
+.tag .sq{width:7px;height:7px;background:currentColor}
+.t-amber{color:var(--amber-dk);border-color:#FDE68A;background:var(--amber-bg)}
+.t-green{color:var(--green-dk);border-color:#A7F3D0;background:var(--green-bg)}
+.t-plain{color:var(--muted);border-color:var(--line-dk);background:var(--surface)}
+.t-bronze{color:var(--bronze-dk);border-color:#E3D3C1;background:var(--bronze-soft)}
+
+.acts{display:flex;gap:8px;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:var(--r);
+  font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:.15s;
+  border:1px solid var(--line-dk);background:var(--surface);color:var(--ink);white-space:nowrap;
+}
+.btn:hover{background:var(--surface-3);border-color:var(--muted-lt)}
+.btn:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
+.btn[disabled]{opacity:.4;cursor:not-allowed;background:var(--surface-3)}
+.btn-primary{background:var(--bronze);border-color:var(--bronze);color:#fff;font-weight:600}
+.btn-primary:hover{background:var(--bronze-dk);border-color:var(--bronze-dk)}
+.ico{width:15px;height:15px;flex:none}
+
+/* ── tarjetas resumen ── */
+.summary{display:grid;grid-template-columns:1.15fr 1fr 1fr .95fr;gap:16px;margin-bottom:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.stat{padding:20px 22px;display:flex;align-items:center;gap:18px}
+.stat .lab{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted-lt);margin-bottom:6px}
+.stat .val{font-family:'Source Serif 4',Georgia,serif;font-weight:700;font-size:19.5px;line-height:1.15}
+.sqnum{
+  width:52px;height:52px;flex:none;border-radius:var(--r);
+  background:var(--bronze);color:#fff;display:grid;place-items:center;
+  font-family:'Source Serif 4',Georgia,serif;font-weight:800;font-size:24px;
+  line-height:1;font-variant-numeric:tabular-nums;
+}
+.stat .sub{font-size:12px;color:var(--muted);margin-top:4px}
+.stat-body{flex:1;min-width:0}
+.ring{position:relative;width:62px;height:62px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring-n{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:700;
+  font-variant-numeric:tabular-nums}
+.sqico{width:42px;height:42px;flex:none;border-radius:var(--r);display:grid;place-items:center;border:1px solid}
+.ic-green{background:var(--green-bg);border-color:#A7F3D0;color:var(--green)}
+.ic-red{background:var(--red-bg);border-color:#FECACA;color:var(--red)}
+.hour{font-size:11.5px;font-weight:600;padding:1px 6px;border-radius:var(--r);margin-left:7px;
+  background:var(--red-bg);color:var(--red);border:1px solid #FECACA}
+
+/* ── avance + hitos ── */
+.duo{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-bottom:30px}
+.pad{padding:22px 24px}
+.phead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h2{font-size:17px}
+.psub{font-size:12.5px;color:var(--muted);margin:3px 0 18px}
+.pct-chip{font-size:12px;font-weight:600;padding:4px 10px;border-radius:var(--r);
+  background:var(--amber-bg);color:var(--amber-dk);border:1px solid #FDE68A;font-variant-numeric:tabular-nums}
+
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pblk{
+  padding:13px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface-2);
+  cursor:pointer;transition:.15s;text-align:left;width:100%;font-family:inherit;color:inherit;
+}
+.pblk:hover{background:var(--bronze-soft);border-color:#E3D3C1}
+.pblk:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
+.ptop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px}
+.pname{font-size:12.5px;font-weight:600}
+.pst{font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:var(--r);border:1px solid}
+.st-ok{color:var(--green-dk);background:var(--green-bg);border-color:#A7F3D0}
+.st-wa{color:var(--amber-dk);background:var(--amber-bg);border-color:#FDE68A}
+.st-no{color:var(--muted);background:var(--surface-3);border-color:var(--line-dk)}
+.bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;transition:width .6s ease}
+.f-ok{background:var(--green)} .f-wa{background:var(--amber)} .f-no{background:var(--line-dk)}
+.pnote{font-size:11px;color:var(--muted-lt);margin-top:8px}
+
+.tl{position:relative;padding-left:24px;padding-bottom:18px}
+.tl:last-child{padding-bottom:0}
+.tl::before{content:"";position:absolute;left:0;top:4px;width:9px;height:9px;
+  background:var(--surface);border:2px solid var(--line-dk)}
+.tl::after{content:"";position:absolute;left:4px;top:15px;bottom:-2px;width:1px;background:var(--line)}
+.tl:last-child::after{display:none}
+.tl.done::before{background:var(--green);border-color:var(--green)}
+.tl.now::before{background:var(--bronze);border-color:var(--bronze);box-shadow:0 0 0 3px rgba(184,150,116,.2)}
+.tl-d{font-size:10.5px;font-weight:600;color:var(--bronze-dk);letter-spacing:.06em}
+.tl-t{font-size:13px;font-weight:600;margin:2px 0 1px}
+.tl-s{font-size:11.5px;color:var(--muted)}
+
+/* ── pestañas ── */
+.railbox{position:sticky;top:104px;z-index:50;margin:0 -28px 22px;padding:14px 28px 0;
+  background:rgba(240,236,226,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line-dk)}
+.railhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.railhead h2{font-size:16px}
+.railtools{display:flex;align-items:center;gap:14px}
+.railtools span{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.btn-sm{padding:6px 12px;font-size:12px}
+
+/* modo vertical: todas las secciones desplegadas */
+#content.all .sec{display:block;margin-bottom:34px;padding-bottom:34px;border-bottom:1px solid var(--line-dk);animation:none}
+#content.all .sec:last-child{border-bottom:none;margin-bottom:0}
+#content.all .sfoot .btn{display:none}
+#content.all .secnum{display:inline-flex}
+.secnum{
+  display:none;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:var(--r);margin-right:10px;flex:none;
+  background:var(--bronze);color:#fff;font-size:12px;font-weight:700;
+  font-variant-numeric:tabular-nums;vertical-align:middle;
+}
+.railbox.all .rail{display:none}
+.railbox.all #railN{display:none}
+.rail{display:flex;gap:2px;overflow-x:auto}
+.rail::-webkit-scrollbar{height:3px}
+.rail::-webkit-scrollbar-thumb{background:var(--line-dk)}
+.tab{
+  display:inline-flex;align-items:center;gap:8px;padding:10px 15px;white-space:nowrap;
+  border:none;border-bottom:2px solid transparent;background:none;color:var(--muted);
+  font-family:inherit;font-size:12.5px;font-weight:500;cursor:pointer;transition:.15s;
+}
+.tab:hover{color:var(--ink);background:rgba(255,255,255,.55)}
+.tab:focus-visible{outline:2px solid var(--bronze);outline-offset:-2px}
+.tab.on{color:var(--ink);font-weight:600;border-bottom-color:var(--bronze);background:var(--surface)}
+.tab .n{font-size:10px;color:var(--muted-lt);font-variant-numeric:tabular-nums}
+.tab .sq{width:6px;height:6px;flex:none}
+.s-ok{background:var(--green)} .s-wa{background:var(--amber)} .s-no{background:var(--line-dk)}
+
+/* ── secciones ── */
+.sec{display:none}
+.sec.on{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.sec.on{animation:none}}
+.shead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.shead h2{font-size:23px}
+.shead p{font-size:13px;color:var(--muted);margin-top:4px}
+.blk{padding:22px 24px;margin-bottom:16px}
+.blk h3{font-size:14px;margin-bottom:3px}
+.blk .hint{font-size:12.5px;color:var(--muted);margin-bottom:16px}
+.grp{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted-lt);margin-bottom:12px;font-weight:600}
+
+/* ── tiles cuadrados ── */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tile{
+  position:relative;padding:16px;border:1px solid var(--line-dk);border-radius:var(--r);
+  background:var(--surface-2);text-align:left;cursor:pointer;transition:.15s;
+  font-family:inherit;color:inherit;width:100%;
+}
+.tile:hover{background:var(--surface);border-color:var(--muted-lt);box-shadow:0 2px 8px rgba(31,41,55,.06)}
+.tile:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
+.tile.on{border-color:var(--bronze);background:var(--bronze-soft);box-shadow:inset 3px 0 0 var(--bronze)}
+.tile .box{position:absolute;top:14px;right:14px;width:18px;height:18px;border-radius:2px;
+  border:1.5px solid var(--line-dk);background:var(--surface);display:grid;place-items:center;transition:.15s}
+.tile.on .box{background:var(--bronze);border-color:var(--bronze);color:#fff}
+.tile .box svg{width:11px;height:11px;opacity:0;transition:.15s}
+.tile.on .box svg{opacity:1}
+.tile .tico{width:32px;height:32px;border-radius:var(--r);display:grid;place-items:center;
+  background:var(--surface-3);border:1px solid var(--line);color:var(--muted);margin-bottom:11px}
+.tile.on .tico{background:var(--bronze);border-color:var(--bronze);color:#fff}
+.tile .tt{font-size:13.5px;font-weight:600;margin-bottom:4px;padding-right:26px}
+.tile .td{font-size:11.5px;color:var(--muted);line-height:1.5}
+.tile .tg{display:inline-block;margin-top:10px;font-size:10px;font-weight:600;letter-spacing:.05em;
+  padding:2px 7px;border-radius:2px;background:var(--surface-3);color:var(--muted);border:1px solid var(--line)}
+.tile.on .tg{background:#fff;border-color:#E3D3C1;color:var(--bronze-dk)}
+.tile.radio .box{border-radius:50%}
+.tile.neg.on{border-color:var(--red);background:var(--red-bg);box-shadow:inset 3px 0 0 var(--red)}
+.tile.neg.on .box,.tile.neg.on .tico{background:var(--red);border-color:var(--red)}
+.tile.neg.on .tg{border-color:#FECACA;color:var(--red)}
+
+/* ── campos ── */
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f label{display:block;font-size:11.5px;font-weight:500;color:var(--muted);margin-bottom:6px}
+input[type=text],input[type=date],input[type=email],select,textarea{
+  width:100%;padding:10px 12px;border:1px solid var(--line-dk);border-radius:var(--r);
+  background:var(--surface);color:var(--ink);font-family:inherit;font-size:13px;transition:.15s;
+}
+textarea{resize:vertical;min-height:76px;line-height:1.6}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--bronze);
+  box-shadow:0 0 0 3px rgba(184,150,116,.16)}
+input[readonly]{background:var(--surface-3);color:var(--muted)}
+
+.note{display:flex;gap:10px;padding:12px 14px;border-radius:var(--r);margin-top:14px;
+  background:var(--bronze-soft);border:1px solid #E3D3C1;font-size:12.5px;color:#6B5340;line-height:1.55}
+.note svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--bronze)}
+.note.warn{background:var(--amber-bg);border-color:#FDE68A;color:var(--amber-dk)}
+.note.warn svg{color:var(--amber)}
+
+/* ── filas ── */
+.row{display:flex;align-items:center;gap:14px;padding:13px 15px;border:1px solid var(--line);
+  border-radius:var(--r);background:var(--surface-2);margin-bottom:8px;flex-wrap:wrap;transition:.15s}
+.row:hover{background:var(--surface)}
+.rmain{flex:1;min-width:200px}
+.rt{font-size:13px;font-weight:600}
+.rs{font-size:11.5px;color:var(--muted);margin-top:2px}
+.date{font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:var(--r);white-space:nowrap;
+  background:var(--surface-3);border:1px solid var(--line);color:var(--ink);font-variant-numeric:tabular-nums}
+.sw{width:38px;height:21px;border-radius:var(--r);background:var(--line-dk);position:relative;
+  cursor:pointer;flex:none;transition:.2s;border:none}
+.sw::after{content:"";position:absolute;top:2.5px;left:2.5px;width:16px;height:16px;border-radius:2px;
+  background:#fff;transition:.2s}
+.sw.on{background:var(--bronze)}
+.sw.on::after{transform:translateX(17px)}
+.sw:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
+
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-lt);
+  font-weight:600;padding:0 12px 10px;border-bottom:1px solid var(--line-dk)}
+td{padding:12px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+.lnk{color:var(--bronze-dk);text-decoration:none;font-size:12px;font-weight:500}
+.lnk:hover{text-decoration:underline}
+
+.sfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;
+  padding-top:18px;border-top:1px solid var(--line-dk);flex-wrap:wrap}
+.sfoot .saved{margin:0 auto}
+.saved{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:7px}
+.saved i{width:6px;height:6px;background:var(--green);display:block}
+.skipnote{font-size:11px;color:var(--muted-lt);margin-top:6px;width:100%;text-align:right}
+
+/* bloques permanentes */
+.fixedblocks{margin-top:38px;padding-top:30px;border-top:2px solid var(--line-dk)}
+.blkhead{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px}
+.bico{width:34px;height:34px;flex:none;border-radius:var(--r);display:grid;place-items:center;
+  background:var(--surface-3);border:1px solid var(--line);color:var(--muted)}
+.bsub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.chatcta{display:flex;align-items:center;gap:14px;margin-top:16px;padding:14px 16px;
+  border:1px solid #E3D3C1;border-radius:var(--r);background:var(--bronze-soft);flex-wrap:wrap}
+.chatcta .bico{background:var(--bronze);border-color:var(--bronze);color:#fff}
+.actgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.actitem{padding:13px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface-2)}
+
+/* ── asistente ── */
+.fab{position:fixed;right:28px;bottom:28px;z-index:90;width:52px;height:52px;border-radius:var(--r);
+  border:1px solid var(--bronze-dk);background:var(--bronze);color:#fff;display:grid;place-items:center;
+  cursor:pointer;box-shadow:0 8px 24px rgba(31,41,55,.22);transition:.15s}
+.fab:hover{background:var(--bronze-dk)}
+.fab:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.fab svg{width:22px;height:22px}
+.fab .pip{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;border-radius:2px;
+  background:var(--red);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;border:2px solid var(--canvas)}
+.chat{position:fixed;right:28px;bottom:92px;z-index:91;width:348px;max-width:calc(100vw - 56px);
+  background:var(--surface);border:1px solid var(--line-dk);border-radius:var(--r);
+  box-shadow:0 20px 50px rgba(31,41,55,.2);display:none;flex-direction:column;overflow:hidden}
+.chat.on{display:flex}
+.chead{padding:14px 16px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:11px}
+.chead .av{width:30px;height:30px;border-radius:var(--r);background:var(--bronze);display:grid;place-items:center}
+.chead .av svg{width:16px;height:16px}
+.chead b{font-size:13.5px;display:block;font-family:'Source Serif 4',serif;font-weight:700}
+.chead small{font-size:11px;color:#A8A29E;display:flex;align-items:center;gap:5px}
+.chead small::before{content:"";width:5px;height:5px;background:var(--green)}
+.cx{margin-left:auto;background:none;border:none;color:#A8A29E;cursor:pointer;padding:4px}
+.cx:hover{color:#fff}
+.cbody{padding:16px;max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;background:var(--surface-2)}
+.msg{max-width:87%;padding:10px 13px;border-radius:var(--r);font-size:12.5px;line-height:1.55}
+.msg.bot{background:var(--surface);border:1px solid var(--line);align-self:flex-start}
+.msg.me{background:var(--bronze-soft);border:1px solid #E3D3C1;align-self:flex-end}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px;border-top:1px solid var(--line);background:var(--surface)}
+.sugg button{padding:6px 11px;border-radius:var(--r);font-family:inherit;font-size:11.5px;
+  border:1px solid var(--line-dk);background:var(--surface);color:var(--bronze-dk);cursor:pointer;transition:.15s}
+.sugg button:hover{background:var(--bronze-soft);border-color:var(--bronze)}
+.cfoot{padding:12px 14px;border-top:1px solid var(--line);display:flex;gap:8px}
+.cfoot input{flex:1;font-size:12.5px;padding:9px 11px}
+.send{width:36px;height:36px;flex:none;border:1px solid var(--bronze);border-radius:var(--r);
+  background:var(--bronze);color:#fff;cursor:pointer;display:grid;place-items:center}
+.send:hover{background:var(--bronze-dk)}
+.send svg{width:15px;height:15px}
+
+@media(max-width:1140px){.summary{grid-template-columns:1fr 1fr}}
+@media(max-width:940px){
+  .summary,.duo,.pgrid,.fields{grid-template-columns:1fr}
+  .camphead{position:static}.railbox{top:0}
+  .appbar nav{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="appbar">
+  <span class="logo">XMAS Market</span>
+  <nav>
+    <span>CONTACTO</span><span>ESPAÑOL</span>
+    <div class="avatar">JV</div>
+  </nav>
+</div>
+
+<div class="wrap">
+
+<!-- ══ CABECERA DE CAMPAÑA ══ -->
+<header class="camphead">
+  <div class="crumb"><a href="#">Campañas</a> / Navidad 2026</div>
+  <div class="headrow">
+    <div class="headleft">
+      <h1>Navidad 2026</h1>
+      <div class="tags">
+        <span class="tag t-amber"><span class="sq"></span>En configuración</span>
+        <span class="tag t-plain">Empresa: Abertis</span>
+      </div>
+    </div>
+    <div class="acts">
+      <button class="btn" disabled title="Solo disponible con más de una campaña">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Cambiar campaña</button>
+      <button class="btn" onclick="openChat()">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4L3 21l1.1-4.7A8.4 8.4 0 1 1 21 11.5z"/></svg>Chat</button>
+      <button class="btn btn-primary">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Guardar cambios</button>
+    </div>
+  </div>
+</header>
+
+<!-- ══ RESUMEN ══ -->
+<section class="summary">
+  <div class="card stat">
+    <div class="ring">
+      <svg width="62" height="62">
+        <circle cx="31" cy="31" r="26" fill="none" stroke="#E7E5E4" stroke-width="5"/>
+        <circle id="ring" cx="31" cy="31" r="26" fill="none" stroke="#B89674" stroke-width="5" stroke-linecap="butt"
+          stroke-dasharray="163.4" stroke-dashoffset="36" style="transition:stroke-dashoffset .7s ease,stroke .4s"/>
+      </svg>
+      <div class="ring-n" id="ringN">78%</div>
+    </div>
+    <div class="stat-body">
+      <div class="lab">Estado</div>
+      <div class="val" id="stateName">En configuración</div>
+      <div class="sub">Briefing general</div>
+    </div>
+  </div>
+  <div class="card stat">
+    <div class="sqico ic-green"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+    <div class="stat-body"><div class="lab">Apertura plataforma</div><div class="val">20 oct 2026</div><div class="sub">Acceso empleados activo</div></div>
+  </div>
+  <div class="card stat">
+    <div class="sqico ic-red"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+    <div class="stat-body"><div class="lab">Cierre plataforma</div><div class="val">3 nov 2026<span class="hour">20:00 h</span></div><div class="sub">Fin de selección</div></div>
+  </div>
+  <div class="card stat">
+    <div class="sqnum">54</div>
+    <div class="stat-body"><div class="lab">Cuenta atrás</div><div class="val">Días para abrir</div><div class="sub">Hasta el 20 oct 2026</div></div>
+  </div>
+</section>
+
+<!-- ══ AVANCE + HITOS ══ -->
+<section class="duo">
+  <div class="card pad">
+    <div class="phead"><h2>Avance de configuración</h2><span class="pct-chip" id="chip">78% completado</span></div>
+    <p class="psub">Abre cualquier bloque para completarlo.</p>
+    <div class="pgrid" id="pgrid"></div>
+  </div>
+  <div class="card pad">
+    <div class="phead"><h2>Próximos hitos</h2><span style="font-size:11.5px;color:var(--muted-lt)">Campaña 2026</span></div>
+    <p class="psub">Se actualiza con cada cambio del briefing.</p>
+    <div>
+      <div class="tl done"><div class="tl-d">COMPLETADO</div><div class="tl-t">Configuración inicial</div><div class="tl-s">Briefing abierto al cliente</div></div>
+      <div class="tl now"><div class="tl-d">20 OCT</div><div class="tl-t">Apertura plataforma</div><div class="tl-s">Envío masivo de bienvenida</div></div>
+      <div class="tl"><div class="tl-d">31 OCT · 1 NOV · 2 NOV</div><div class="tl-t">Recordatorios de cierre</div><div class="tl-s">3 avisos programados</div></div>
+      <div class="tl"><div class="tl-d">3 NOV · 20:00 H</div><div class="tl-t">Cierre plataforma</div><div class="tl-s">Last call por la mañana</div></div>
+      <div class="tl"><div class="tl-d">23 NOV</div><div class="tl-t">Inicio de entregas</div><div class="tl-s">Domicilios y sedes</div></div>
+      <div class="tl"><div class="tl-d">22 DIC</div><div class="tl-t">Fin de entregas</div><div class="tl-s">Campaña finalizada</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PESTAÑAS ══ -->
+<div class="railbox">
+  <div class="railhead">
+    <h2>Configuración de campaña</h2>
+    <div class="railtools">
+      <span id="railN">Bloque 1 de 10</span>
+      <button class="btn btn-sm" id="allBtn" onclick="toggleAll()">
+        <svg class="ico" id="allIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <span id="allTxt">Mostrar detalle</span>
+      </button>
+    </div>
+  </div>
+  <div class="rail" id="rail"></div>
+</div>
+
+<div id="content">
+
+<!-- 01 -->
+<section class="sec on" data-s="0">
+  <div class="shead"><div><h2><span class="secnum">01</span>Identidad y branding</h2><p>Logo, idiomas y los textos que verán tus empleados.</p></div></div>
+  <div class="card blk">
+    <h3>Logotipo</h3><p class="hint">PNG o SVG con fondo transparente, máximo 2 MB.</p>
+    <div class="fields">
+      <div class="f"><label>Logotipo visible para empleados</label><input type="text" value="abertis-logo-2026.svg"></div>
+      <div class="f"><label>Fondo de cabecera</label><input type="text" value="fondo-navidad-2026.jpg" placeholder="Sube una imagen de fondo"></div>
+    </div>
+    <p class="grp" style="margin-top:22px">Tratamiento del logo</p>
+    <div class="tiles">
+      <button class="tile on" onclick="tg(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div class="tico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="6"/><path d="M3 14h18M3 19h12"/></svg></div>
+        <div class="tt">Logo en cabecera</div><div class="td">Visible en todas las pantallas del empleado.</div></button>
+      <button class="tile" onclick="tg(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div class="tico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg></div>
+        <div class="tt">Logo en negativo</div><div class="td">Versión clara sobre fondos oscuros.</div></button>
+      <button class="tile on" onclick="tg(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div class="tico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <div class="tt">Validar identidad</div><div class="td">El empleado confirma sus datos al entrar.</div></button>
+    </div>
+  </div>
+  <div class="card blk">
+    <h3>Idiomas</h3><p class="hint">Elige los idiomas activos y cuál se carga por defecto.</p>
+    <div class="tiles">
+      <button class="tile on" onclick="tg(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span><div class="tt">Español</div><div class="td">Idioma predeterminado</div><span class="tg">POR DEFECTO</span></button>
+      <button class="tile on" onclick="tg(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span><div class="tt">Català</div><div class="td">Activo para todos los empleados</div></button>
+      <button class="tile on" onclick="tg(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span><div class="tt">English</div><div class="td">Activo para todos los empleados</div></button>
+      <button class="tile" onclick="tg(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span><div class="tt">Português</div><div class="td">Sin activar</div></button>
+    </div>
+  </div>
+  <div class="card blk">
+    <h3>Textos e idiomas</h3><p class="hint">Mensajes corporativos mostrados a tus empleados. Idioma: Español.</p>
+    <div class="fields">
+      <div class="f"><label>Texto de bienvenida</label><textarea>Bienvenido/a al espacio de Navidad 2026 de Abertis. Elige cómo deseas disfrutar de tu obsequio corporativo de este año.</textarea></div>
+      <div class="f"><label>Texto de selección de categoría</label><textarea>Selecciona tus productos favoritos dentro del presupuesto asignado o decide donar el importe a una causa solidaria.</textarea></div>
+    </div>
+    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Los textos se traducen a los idiomas activos. Puedes editar cada traducción cambiando de idioma.</div>
+  </div>
+  <div class="sfoot"></div>
+</section>
+
+<!-- 02 -->
+<section class="sec" data-s="1">
+  <div class="shead"><div><h2><span class="secnum">02</span>Fechas de campaña</h2><p>Cuándo abre y cuándo cierra la plataforma para tus empleados.</p></div></div>
+  <div class="card blk">
+    <div class="fields">
+      <div class="f"><label>Fecha de apertura</label><input type="date" value="2026-10-20"></div>
+      <div class="f"><label>Fecha de cierre</label><input type="date" value="2026-11-03"></div>
+      <div class="f"><label>Hora de cierre</label><input type="text" value="20:00 h"></div>
+      <div class="f"><label>Zona horaria</label><select><option>Europa / Madrid (CET)</option><option>Europa / Lisboa (WET)</option></select></div>
+    </div>
+    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg><span><b>Ventana permitida para 2026:</b> del 13 de octubre al 12 de noviembre. Puedes elegir cualquier fecha dentro de este rango.</span></div>
+  </div>
+  <div class="sfoot"></div>
+</section>
+
+<!-- 03 -->
+<section class="sec" data-s="2">
+  <div class="shead"><div><h2><span class="secnum">03</span>Donaciones</h2><p>Entidades a las que tus empleados podrán destinar su importe.</p></div></div>
+  <div class="card blk">
+    <p class="grp">Colaboramos con</p>
+    <div class="tiles">
+      <button class="tile on" onclick="tg(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div class="tico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
+        <div class="tt">Banc dels Aliments</div><div class="td">Compra de alimentos básicos para familias vulnerables.</div><span class="tg">HEREDADA 2025</span></button>
+      <button class="tile on" onclick="tg(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div class="tico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
+        <div class="tt">TEB</div><div class="td">Empleo e inclusión social y laboral para personas con discapacidad.</div><span class="tg">HEREDADA 2025</span></button>
+      <button class="tile" onclick="tg(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div class="tico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
+        <div class="tt">Prodis</div><div class="td">Calidad de vida y futuro de personas con discapacidad intelectual.</div></button>
+    </div>
+  </div>
+  <div class="card blk">
+    <p class="grp">Otras entidades</p>
+    <div class="tiles">
+      <button class="tile" onclick="tg(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div class="tt">Creu Roja Catalunya</div><div class="td">Emergencia social, infancia en riesgo y ayuda humanitaria.</div><span class="tg">VALIDADA</span></button>
+      <button class="tile" style="border-style:dashed" onclick="alert('Formulario: nombre de la entidad, descripción del proyecto y carga del logotipo (JPG, PNG o SVG).')">
+        <div class="tico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+        <div class="tt">Añadir entidad</div><div class="td">Propón una entidad y súbenos su logotipo.</div></button>
+      <button class="tile neg" onclick="tg(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div class="tico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg></div>
+        <div class="tt">Esta campaña no lleva donación</div><div class="td">Desactiva la opción solidaria para tus empleados.</div></button>
+    </div>
+  </div>
+  <div class="card blk">
+    <h3>Producto de relleno <span class="tag t-amber" style="margin-left:8px;font-size:11px"><span class="sq"></span>Obligatorio</span></h3>
+    <p class="hint">Qué se añade automáticamente cuando a un empleado le sobra saldo. Elige una sola opción.</p>
+    <div class="tiles">
+      <button class="tile radio on" onclick="rd(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span><div class="tt">Banc dels Aliments</div><div class="td">El saldo sobrante se dona a esta entidad.</div></button>
+      <button class="tile radio" onclick="rd(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span><div class="tt">TEB</div><div class="td">El saldo sobrante se dona a esta entidad.</div></button>
+      <button class="tile radio" onclick="rd(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span><div class="tt">Detalle dulce</div><div class="td">Producto físico. Opción por defecto sin donación.</div><span class="tg">SIN DONACIÓN</span></button>
+    </div>
+    <div class="note warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 9v4M12 17h.01M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>Solo puedes elegir una opción. Si desactivas la donación, el relleno pasa a <b>Detalle dulce</b>.</div>
+  </div>
+  <div class="sfoot"></div>
+</section>
+
+<!-- 04 -->
+<section class="sec" data-s="3">
+  <div class="shead"><div><h2><span class="secnum">04</span>Lotes estándar</h2><p>El lote que recibirán los empleados que no accedan o no finalicen su selección.</p></div></div>
+  <div class="card blk">
+    <h3>Elige el lote</h3><p class="hint">Cada opción muestra su contenido completo.</p>
+    <div class="tiles">
+      <button class="tile radio on" onclick="rd(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div class="tico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 8v13H3V8M1 3h22v5H1zM12 21V3"/></svg></div>
+        <div class="tt">Tradicional Gourmet</div><div class="td">Turrón artesano, cava brut nature, aceite AOVE y surtido de frutos secos.</div><span class="tg">12 PRODUCTOS</span></button>
+      <button class="tile radio" onclick="rd(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div class="tico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 8v13H3V8M1 3h22v5H1zM12 21V3"/></svg></div>
+        <div class="tt">Km 0 Català</div><div class="td">Productores de proximidad: embutido, queso de cabra y vino DO Penedès.</div><span class="tg">9 PRODUCTOS</span></button>
+      <button class="tile radio" onclick="rd(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div class="tico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 8v13H3V8M1 3h22v5H1zM12 21V3"/></svg></div>
+        <div class="tt">Sin alcohol</div><div class="td">Mosto ecológico, infusiones, chocolate negro y conservas artesanas.</div><span class="tg">10 PRODUCTOS</span></button>
+    </div>
+    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Este será el lote asignado a todos los empleados que no accedan o no finalicen el proceso de selección en la plataforma.</div>
+  </div>
+  <div class="sfoot"></div>
+</section>
+
+<!-- 05 -->
+<section class="sec" data-s="4">
+  <div class="shead"><div><h2><span class="secnum">05</span>Opciones de selección</h2><p>Qué verá el empleado en la primera pantalla al entrar.</p></div></div>
+  <div class="card blk">
+    <p class="grp">Opciones visibles en la primera pantalla</p>
+    <div class="tiles">
+      <button class="tile on" onclick="tg(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div class="tico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg></div>
+        <div class="tt">Personaliza tu lote</div><div class="td">Selección libre de artículos dentro del presupuesto.</div></button>
+      <button class="tile on" onclick="tg(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div class="tico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
+        <div class="tt">Donación íntegra</div><div class="td">Cede todo el importe a una causa benéfica.</div></button>
+      <button class="tile on" onclick="tg(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div class="tico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 8v13H3V8M1 3h22v5H1zM12 21V3"/></svg></div>
+        <div class="tt">Lote estándar</div><div class="td">Acceso rápido con un solo clic.</div></button>
+      <button class="tile" onclick="tg(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div class="tico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <div class="tt">Media donación</div><div class="td">Reparte el importe entre lote y causa solidaria.</div><span class="tg">HABILITADO POR XMAS</span></button>
+      <button class="tile" onclick="tg(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div class="tico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
+        <div class="tt">Renuncia al lote</div><div class="td">El empleado puede renunciar a recibir obsequio.</div><span class="tg">HABILITADO POR XMAS</span></button>
+      <button class="tile neg" onclick="tg(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div class="tico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3l18 18M10.6 5.1A9 9 0 0 1 21 12a17 17 0 0 1-2.2 3.2M6.6 6.6A17 17 0 0 0 3 12a9 9 0 0 0 12.5 5.4"/></svg></div>
+        <div class="tt">No mostrar primera pantalla</div><div class="td">El empleado entra directo al catálogo de categorías.</div></button>
+    </div>
+  </div>
+  <div class="card blk">
+    <h3>Pasarela de pago</h3><p class="hint">Permite que el empleado complete con dinero propio si supera su saldo en Rals.</p>
+    <div class="row"><div class="rmain"><div class="rt">Habilitar TPV</div><div class="rs">Pago con tarjeta para productos por encima del presupuesto</div></div><button class="sw" onclick="sw(this)"></button></div>
+    <div class="note warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 9v4M12 17h.01M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>Con el TPV desactivado, los productos que superen el saldo del empleado se ocultan automáticamente del catálogo.</div>
+  </div>
+  <div class="sfoot"></div>
+</section>
+
+<!-- 06 -->
+<section class="sec" data-s="5">
+  <div class="shead"><div><h2><span class="secnum">06</span>Productos</h2><p>Categorías, familias o productos que prefieres no mostrar a tu equipo.</p></div></div>
+  <div class="card blk">
+    <p class="grp">Ocultar del catálogo</p>
+    <div class="tiles">
+      <button class="tile neg on" onclick="tg(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div class="tico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 22h8M12 15v7M5 3h14l-1 6a6 6 0 0 1-12 0z"/></svg></div>
+        <div class="tt">Bebidas alcohólicas</div><div class="td">Categoría completa</div><span class="tg">42 PRODUCTOS</span></button>
+      <button class="tile neg" onclick="tg(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div class="tico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h16M6 16V9M10 16V6M14 16v-7M18 16v-4"/></svg></div>
+        <div class="tt">Ibéricos</div><div class="td">Familia dentro de Charcutería</div><span class="tg">18 PRODUCTOS</span></button>
+      <button class="tile neg" onclick="tg(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div class="tico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/></svg></div>
+        <div class="tt">Experiencias</div><div class="td">Categoría completa</div><span class="tg">7 PRODUCTOS</span></button>
+      <button class="tile neg" onclick="tg(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div class="tico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 7h-9M14 17H5M17 3l4 4-4 4M7 13l-4 4 4 4"/></svg></div>
+        <div class="tt">Menaje y hogar</div><div class="td">Categoría completa</div><span class="tg">23 PRODUCTOS</span></button>
+    </div>
+    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Con el TPV desactivado, los productos cuyo importe en Rals supere el presupuesto disponible se ocultan solos. No hace falta que los marques aquí.</div>
+  </div>
+  <div class="sfoot"></div>
+</section>
+
+<!-- 07 -->
+<section class="sec" data-s="6">
+  <div class="shead"><div><h2><span class="secnum">07</span>Comunicados en campaña</h2><p>Emails automáticos que recibirán tus empleados.</p></div>
+    <button class="btn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Añadir recordatorio</button></div>
+  <div class="card blk">
+    <div class="row"><div class="rmain"><div class="rt">Bienvenida y apertura <span class="tag t-green" style="margin-left:6px;font-size:10.5px;padding:2px 7px">Informativo</span></div><div class="rs">Acceso directo y credenciales individuales</div></div><span class="date">20 oct 2026</span><a class="lnk" href="#">Ver texto</a></div>
+    <div class="row"><div class="rmain"><div class="rt">Recordatorio · 3 días antes</div><div class="rs">Aviso a quienes aún no han confirmado su lote</div></div><span class="date">31 oct 2026</span><a class="lnk" href="#">Ver texto</a><button class="sw on" onclick="sw(this)"></button></div>
+    <div class="row"><div class="rmain"><div class="rt">Recordatorio · 2 días antes</div><div class="rs">Segundo aviso con resumen de opciones pendientes</div></div><span class="date">1 nov 2026</span><a class="lnk" href="#">Ver texto</a><button class="sw on" onclick="sw(this)"></button></div>
+    <div class="row"><div class="rmain"><div class="rt">Recordatorio · 1 día antes</div><div class="rs">Aviso de cierre inminente</div></div><span class="date">2 nov 2026</span><a class="lnk" href="#">Ver texto</a><button class="sw on" onclick="sw(this)"></button></div>
+    <div class="row"><div class="rmain"><div class="rt">Last call · mismo día de cierre</div><div class="rs">Enviado por la mañana, indicando la hora límite (20:00 h)</div></div><span class="date">3 nov 2026</span><a class="lnk" href="#">Ver texto</a><button class="sw on" onclick="sw(this)"></button></div>
+    <div class="row"><div class="rmain"><div class="rt">Inicio de envíos a domicilio</div><div class="rs">Información y número de seguimiento</div></div><span class="date">23 nov 2026</span><a class="lnk" href="#">Ver texto</a><button class="sw on" onclick="sw(this)"></button></div>
+    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Cada envío programado aparece automáticamente en la línea de <b>Próximos hitos</b>.</div>
+  </div>
+  <div class="sfoot"></div>
+</section>
+
+<!-- 08 -->
+<section class="sec" data-s="7">
+  <div class="shead"><div><h2><span class="secnum">08</span>Envíos</h2><p>Canales de entrega, sedes y fechas de reparto.</p></div>
+    <span class="tag t-bronze">Ventana permitida: 23 nov – 22 dic 2026</span></div>
+  <div class="card blk">
+    <p class="grp">Canales de entrega</p>
+    <div class="tiles">
+      <button class="tile on" onclick="tg(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div class="tico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></div>
+        <div class="tt">Envío a domicilio</div><div class="td">Del 23 nov al 22 dic 2026</div></button>
+      <button class="tile on" onclick="tg(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div class="tico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5"/></svg></div>
+        <div class="tt">Envío a sede</div><div class="td">Del 25 nov al 18 dic 2026</div></button>
+      <button class="tile on" onclick="tg(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div class="tico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <div class="tt">El empleado elige sede</div><div class="td">Aunque el envío sea a domicilio, puede pedirlo en su sede.</div></button>
+      <button class="tile" onclick="tg(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div class="tico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/></svg></div>
+        <div class="tt">Envío internacional</div><div class="td">Delegaciones fuera del territorio nacional. Bajo contratación.</div></button>
+    </div>
+  </div>
+  <div class="card blk">
+    <h3>Dirección obligatoria</h3><p class="hint">Aunque el empleado done todo el importe, sigue recibiendo el detalle de empresa.</p>
+    <div class="row"><div class="rmain"><div class="rt">Pedir dirección también en donación íntegra</div><div class="rs">Necesario para hacerle llegar el obsequio corporativo</div></div><button class="sw on" onclick="sw(this)"></button></div>
+  </div>
+  <div class="card blk">
+    <h3>Coste del envío</h3><p class="hint">Quién asume el porte y en qué moneda se cobra.</p>
+    <div class="row"><div class="rmain"><div class="rt">Descontar el envío en Rals</div><div class="rs">Se resta del saldo del empleado</div></div><input type="text" value="0" style="width:100px"><button class="sw" onclick="sw(this)"></button></div>
+    <div class="row"><div class="rmain"><div class="rt">Cobrar el envío en euros</div><div class="rs">Solo disponible con la pasarela de pago activada</div></div><input type="text" value="0,00 €" style="width:100px"><button class="sw" onclick="sw(this)"></button></div>
+  </div>
+  <div class="card blk">
+    <div class="phead" style="margin-bottom:16px"><h3>Sedes habilitadas (3)</h3><a class="lnk" href="#">Añadir sede</a></div>
+    <table>
+      <thead><tr><th>Sede</th><th>Dirección</th><th>Contacto</th><th>Entrega</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><b>Sede Central Barcelona</b></td><td>Av. Pedralbes 17, 08034</td><td>Marta Solar Puig</td><td><span class="date">26 nov</span></td><td><a class="lnk" href="#">Editar</a></td></tr>
+        <tr><td><b>Oficinas Madrid Castellana</b></td><td>Pº de la Castellana 39, 28046</td><td>Carlos Méndez Ruiz</td><td><span class="date">28 nov</span></td><td><a class="lnk" href="#">Editar</a></td></tr>
+        <tr><td><b>Centro Operativo Vallcarca</b></td><td>Carretera C-32 km 22, 08870</td><td>Jordi Almirall</td><td><span class="date">2 dic</span></td><td><a class="lnk" href="#">Editar</a></td></tr>
+      </tbody>
+    </table>
+    <div class="note warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 9v4M12 17h.01M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>Crea aquí tus sedes antes de subir el listado de empleados. Después podrás asignar cada empleado a una sede desde <b>Usuarios</b>.</div>
+  </div>
+  <div class="sfoot"></div>
+</section>
+
+<!-- 09 -->
+<section class="sec" data-s="8">
+  <div class="shead"><div><h2><span class="secnum">09</span>Personalización del packaging</h2><p>¿Vais a incluir algún obsequio o detalle en los lotes?</p></div>
+    <button class="btn" onclick="alert('Necesitamos recibir el material antes de la cuarta semana de octubre.\n\nThe Market Experience\nCalle de La Terra Alta 44, Polígono Can Carner\n08211 Castellar del Vallès (Barcelona)\n\nContacto: Roger Cabilla · 93 481 56 87')">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Instrucciones de entrega</button></div>
+  <div class="card blk">
+    <div class="tiles">
+      <button class="tile on" onclick="tg(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div class="tico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="8" width="18" height="13"/><path d="M12 8v13M2 8h20l-2-4H4z"/></svg></div>
+        <div class="tt">Sí, añadimos un detalle</div><div class="td">Nos encargamos de incluirlo en cada lote.</div></button>
+      <button class="tile" onclick="tg(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div class="tico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16v13H4zM4 7l2-4h12l2 4"/></svg></div>
+        <div class="tt">Caja personalizada</div><div class="td">Packaging con vuestra identidad corporativa.</div></button>
+      <button class="tile" onclick="tg(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div class="tico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v12H8l-4 4z"/></svg></div>
+        <div class="tt">Tarjeta con mensaje</div><div class="td">Nota corporativa impresa dentro del lote.</div></button>
+    </div>
+    <div class="f" style="margin-top:20px"><label>Describe el detalle que vais a incluir</label>
+      <textarea>Libreta corporativa Abertis con bolígrafo grabado en estuche ecológico.</textarea></div>
+    <div class="note warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v5l3 2"/></svg>Necesitamos recibir el material <b>antes de la cuarta semana de octubre</b> para garantizar el ensamblado en línea de producción.</div>
+  </div>
+  <div class="sfoot"></div>
+</section>
+
+<!-- 10 -->
+<section class="sec" data-s="9">
+  <div class="shead"><div><h2><span class="secnum">10</span>Datos de contratación</h2><p>Condiciones económicas, datos fiscales y firma del contrato.</p></div></div>
+  <div class="card blk">
+    <h3>Condiciones de la campaña</h3><p class="hint">Heredado del escandallo. Si algo no cuadra, escríbenos por el chat.</p>
+    <div class="fields">
+      <div class="f"><label>Número de empleados</label><input type="text" value="1.240" readonly></div>
+      <div class="f"><label>Presupuesto por empleado</label><input type="text" value="85,00 €" readonly></div>
+      <div class="f"><label>Saldo en Rals por empleado</label><input type="text" value="850 Rals" readonly></div>
+      <div class="f"><label>Certificado LGD</label><input type="text" value="Sí — factura TEB Barcelona SCCL" readonly></div>
+    </div>
+    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>¿Tenéis varios presupuestos por colectivo? <a class="lnk" href="#">Añade un tramo de presupuesto</a>.</div>
+  </div>
+  <div class="card blk">
+    <h3>Vuestros datos fiscales</h3><p class="hint">Para daros de alta como cliente en nuestro sistema.</p>
+    <div class="fields">
+      <div class="f"><label>Nombre jurídico</label><input type="text" placeholder="Abertis Infraestructuras, S.A."></div>
+      <div class="f"><label>CIF</label><input type="text" placeholder="A-00000000"></div>
+      <div class="f"><label>Dirección fiscal</label><input type="text" placeholder="Calle, número"></div>
+      <div class="f"><label>Código postal y población</label><input type="text" placeholder="08000 Barcelona"></div>
+    </div>
+    <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>¿Facturáis con varios CIF? <a class="lnk" href="#">Añade otra sociedad</a>.</div>
+  </div>
+  <div class="card blk">
+    <h3>Facturación</h3><p class="hint">Primera factura del 50% en septiembre/octubre. Factura final en noviembre, tras cerrar la plataforma.</p>
+    <div class="fields">
+      <div class="f"><label>Persona de contacto para facturas</label><input type="text" placeholder="Nombre y apellidos"></div>
+      <div class="f"><label>Email para envío de facturas</label><input type="email" placeholder="facturacion@empresa.com"></div>
+    </div>
+    <p class="grp" style="margin-top:22px">Orden de pedido</p>
+    <div class="tiles">
+      <button class="tile radio" onclick="rd(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span><div class="tt">Necesitamos PO en factura</div><div class="td">Os pediremos el número antes de facturar.</div></button>
+      <button class="tile radio" onclick="rd(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span><div class="tt">Necesitamos presupuesto previo</div><div class="td">Para poder generar la PO en vuestro sistema.</div></button>
+      <button class="tile radio on" onclick="rd(this)"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M20 6L9 17l-5-5"/></svg></span><div class="tt">No necesitamos PO</div><div class="td">Facturación directa sin orden de pedido.</div></button>
+    </div>
+  </div>
+  <div class="card blk">
+    <h3>Firma del contrato</h3><p class="hint">Quién firma en representación de la empresa.</p>
+    <div class="fields">
+      <div class="f"><label>Nombre del firmante</label><input type="text" placeholder="Nombre y apellidos"></div>
+      <div class="f"><label>DNI</label><input type="text" placeholder="00000000-X"></div>
+      <div class="f"><label>Email del firmante</label><input type="email" placeholder="firmante@empresa.com"></div>
+      <div class="f"><label>Email para protección de datos</label><input type="email" placeholder="lopd@empresa.com"></div>
+    </div>
+  </div>
+  <div class="sfoot"></div>
+</section>
+
+</div><!--/content-->
+
+<!-- ══ BLOQUES PERMANENTES (fuera del avance de configuración) ══ -->
+<section class="fixedblocks">
+  <div class="card blk">
+    <div class="blkhead">
+      <div class="bico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v12H8l-4 4z"/></svg></div>
+      <div><h3>Comentarios y otras observaciones</h3><p class="bsub">Información adicional que debamos tener en cuenta para la producción y la logística.</p></div>
+    </div>
+    <textarea>Se solicita coordinar las entregas de la sede de Barcelona antes de las 14:00 por obras en el acceso principal.</textarea>
+    <div class="chatcta">
+      <div class="bico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4L3 21l1.1-4.7A8.4 8.4 0 1 1 21 11.5z"/></svg></div>
+      <div class="rmain"><div class="rt">¿Necesitas comentar algo con nuestro equipo?</div><div class="rs">Comunícate directamente con tu account manager en tiempo real.</div></div>
+      <button class="btn btn-primary" onclick="openChat()">Ir al chat →</button>
+    </div>
+  </div>
+
+  <div class="card blk">
+    <div class="blkhead">
+      <div class="bico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+      <div><h3>Actividad reciente</h3><p class="bsub">Historial de cambios del briefing.</p></div>
+    </div>
+    <div class="actgrid">
+      <div class="actitem"><div class="rt">Carlos modificó las fechas de campaña</div><div class="rs">Carlos · hace 2 h</div></div>
+      <div class="actitem"><div class="rt">Se actualizó el producto de relleno</div><div class="rs">Laura · ayer</div></div>
+      <div class="actitem"><div class="rt">Se añadió una nueva opción de donación (Creu Roja)</div><div class="rs">Carlos · 24 ago</div></div>
+      <div class="actitem"><div class="rt">Configuración de envíos y sedes actualizada</div><div class="rs">Roger C. · 22 ago</div></div>
+    </div>
+  </div>
+</section>
+
+</div><!--/wrap-->
+
+<button class="fab" onclick="openChat()" aria-label="Abrir ayuda">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4L3 21l1.1-4.7A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>
+  <span class="pip">1</span>
+</button>
+
+<div class="chat" id="chat">
+  <div class="chead">
+    <div class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg></div>
+    <div><b>Ayuda de campaña</b><small>Respondemos al momento</small></div>
+    <button class="cx" onclick="closeChat()" aria-label="Cerrar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="cbody" id="cbody">
+    <div class="msg bot">Hola Joan. Estoy aquí para lo que necesites del briefing de <b>Navidad 2026</b>. Puedo explicarte cualquier bloque o avisar a tu account manager.</div>
+  </div>
+  <div class="sugg">
+    <button onclick="ask(this)">¿Qué es el producto de relleno?</button>
+    <button onclick="ask(this)">¿Puedo cambiar las fechas?</button>
+    <button onclick="ask(this)">Hablar con una persona</button>
+  </div>
+  <div class="cfoot">
+    <input type="text" id="cin" placeholder="Escribe tu pregunta…" onkeydown="if(event.key==='Enter')send()">
+    <button class="send" onclick="send()" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
+  </div>
+</div>
+
+<script>
+const S=[
+ {n:'Identidad y branding',p:100,t:'Logo, idiomas y textos listos'},
+ {n:'Fechas de campaña',p:100,t:'20 oct → 3 nov, cierre 20:00 h'},
+ {n:'Donaciones',p:75,t:'Falta confirmar el producto de relleno'},
+ {n:'Lotes estándar',p:100,t:'Tradicional Gourmet 2026'},
+ {n:'Opciones de selección',p:100,t:'3 opciones visibles al entrar'},
+ {n:'Productos',p:40,t:'1 categoría oculta'},
+ {n:'Comunicados en campaña',p:100,t:'6 envíos programados'},
+ {n:'Envíos',p:60,t:'Faltan fechas de 1 sede'},
+ {n:'Personalización del packaging',p:100,t:'Libreta corporativa'},
+ {n:'Datos de contratación',p:25,t:'Faltan datos fiscales y firmante'}
+];
+const k=p=>p===100?'ok':p>0?'wa':'no';
+const rail=document.getElementById('rail'),pg=document.getElementById('pgrid');
+S.forEach((s,i)=>{
+  const t=document.createElement('button');t.className='tab'+(i?'':' on');t.type='button';
+  t.innerHTML=`<span class="n">${String(i+1).padStart(2,'0')}</span><span class="sq s-${k(s.p)}"></span>${s.n}`;
+  t.onclick=()=>go(i);rail.appendChild(t);
+  const b=document.createElement('button');b.className='pblk';b.type='button';b.onclick=()=>go(i);
+  b.innerHTML=`<div class="ptop"><span class="pname">${s.n}</span><span class="pst st-${k(s.p)}">${s.p===100?'Listo':s.p+' %'}</span></div>
+    <div class="bar"><i class="f-${k(s.p)}" style="width:${s.p}%"></i></div><div class="pnote">${s.t}</div>`;
+  pg.appendChild(b);
+});
+const tot=Math.round(S.reduce((a,s)=>a+s.p,0)/S.length);
+document.getElementById('chip').textContent=tot+'% completado';
+const C=2*Math.PI*26,r=document.getElementById('ring');
+r.setAttribute('stroke-dasharray',C);r.setAttribute('stroke-dashoffset',C*(1-tot/100));
+document.getElementById('ringN').textContent=tot+'%';
+if(tot===100){r.setAttribute('stroke','#10B981');document.getElementById('stateName').textContent='Completada';}
+
+function go(i){
+  if(allMode){allMode=false;
+    document.getElementById('content').classList.remove('all');
+    document.querySelector('.railbox').classList.remove('all');
+    document.getElementById('allTxt').textContent='Mostrar detalle';
+    document.getElementById('allIco').innerHTML='<path d="M3 6h18M3 12h18M3 18h18"/>';
+  }
+  document.querySelectorAll('.sec').forEach((s,j)=>s.classList.toggle('on',i===j));
+  document.querySelectorAll('.tab').forEach((t,j)=>t.classList.toggle('on',i===j));
+  document.getElementById('railN').textContent=`Bloque ${i+1} de ${S.length}`;
+  rail.children[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+  frameSection(i);
+}
+
+/* Encuadra el bloque activo justo debajo de las barras fijas */
+function frameSection(i){
+  const sec=document.querySelector('.sec[data-s="'+i+'"]'); if(!sec) return;
+  const head=document.querySelector('.camphead'), rb=document.querySelector('.railbox');
+  const stuck=(getComputedStyle(head).position==='sticky'?head.offsetHeight:0)+rb.offsetHeight;
+  requestAnimationFrame(()=>{
+    const y=sec.getBoundingClientRect().top+window.scrollY-stuck-16;
+    window.scrollTo({top:Math.max(y,0),behavior:'smooth'});
+  });
+}
+let allMode=false, lastTab=0;
+function toggleAll(){
+  allMode=!allMode;
+  const c=document.getElementById('content'), rb=document.querySelector('.railbox');
+  c.classList.toggle('all',allMode);
+  rb.classList.toggle('all',allMode);
+  document.getElementById('allTxt').textContent=allMode?'Ocultar detalle':'Mostrar detalle';
+  document.getElementById('allIco').innerHTML=allMode
+    ? '<path d="M18 15l-6-6-6 6"/>'
+    : '<path d="M3 6h18M3 12h18M3 18h18"/>';
+  if(allMode){
+    lastTab=[...document.querySelectorAll('.tab')].findIndex(t=>t.classList.contains('on'));
+    document.querySelectorAll('.sec').forEach(x=>x.classList.add('on'));
+  }else{
+    go(lastTab<0?0:lastTab);
+  }
+  if(allMode) rb.scrollIntoView({behavior:'smooth',block:'start'});
+}
+/* ── pies de navegación: Anterior siempre, Siguiente salta lo completado ── */
+function nextTarget(i){
+  for(let j=i+1;j<S.length;j++) if(S[j].p<100) return {i:j,skipped:j-i-1};
+  return {i:(i+1<S.length)?i+1:0,skipped:0};
+}
+function buildFoots(){
+  document.querySelectorAll('.sec').forEach((sec,i)=>{
+    const f=sec.querySelector('.sfoot'); if(!f) return;
+    const nx=nextTarget(i);
+    const pIco='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>';
+    const prev = i>0
+      ? `<button class="btn" onclick="go(${i-1})" title="Volver a ${S[i-1].n}">${pIco}Anterior</button>`
+      : `<button class="btn" disabled title="Estás en el primer bloque">${pIco}Anterior</button>`;
+    const label = (i===S.length-1 && nx.i===0 && S.every(x=>x.p===100))
+      ? 'Volver al inicio del briefing'
+      : `Siguiente: ${S[nx.i].n}`;
+    const skip = nx.skipped>0
+      ? `<div class="skipnote">Se omiten ${nx.skipped} bloque${nx.skipped>1?'s':''} ya completado${nx.skipped>1?'s':''}</div>`
+      : '';
+    f.innerHTML = `${prev}
+      <span class="saved"><i></i>Cambios guardados automáticamente</span>
+      <button class="btn btn-primary" onclick="go(${nx.i})">${label}<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>${skip}`;
+  });
+}
+buildFoots();
+
+function tg(e){e.classList.toggle('on')}
+function rd(e){e.parentElement.querySelectorAll('.tile.radio').forEach(t=>t.classList.remove('on'));e.classList.add('on')}
+function sw(e){e.classList.toggle('on')}
+
+const chat=document.getElementById('chat'),cb=document.getElementById('cbody');
+function openChat(){chat.classList.add('on');const p=document.querySelector('.fab .pip');if(p)p.style.display='none';document.getElementById('cin').focus()}
+function closeChat(){chat.classList.remove('on')}
+const R={
+ 'relleno':'El producto de relleno es lo que se añade automáticamente cuando a un empleado le sobra saldo tras elegir sus productos. Puede ser una donación o un detalle físico. Si desactivas la donación, pasa a ser un detalle dulce.',
+ 'fecha':'Sí. Puedes mover apertura y cierre dentro de la ventana del 13 de octubre al 12 de noviembre de 2026. Al cambiarlas se recalculan solos los recordatorios de Comunicados.',
+ 'persona':'Aviso a tu account manager. Suele responder en menos de 2 horas en horario de oficina.',
+ 'sede':'Crea las sedes desde el bloque Envíos antes de subir el listado de empleados. Después asignas cada empleado a su sede desde Usuarios.',
+ 'tpv':'El TPV permite que el empleado complete con tarjeta lo que supere su saldo en Rals. Si está desactivado, esos productos no se le muestran.'
+};
+function push(t,w){const d=document.createElement('div');d.className='msg '+w;d.innerHTML=t;cb.appendChild(d);cb.scrollTop=cb.scrollHeight}
+function rep(q){const key=Object.keys(R).find(x=>q.toLowerCase().includes(x));
+  setTimeout(()=>push(key?R[key]:'Lo miro y te confirmo. Si prefieres, aviso ahora a tu account manager para que te llame.','bot'),420)}
+function ask(b){push(b.textContent,'me');rep(b.textContent)}
+function send(){const i=document.getElementById('cin');if(!i.value.trim())return;push(i.value,'me');rep(i.value);i.value=''}
+</script>
+</body>
+</html>
